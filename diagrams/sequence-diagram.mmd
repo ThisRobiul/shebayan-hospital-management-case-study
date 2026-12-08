@@ -1,0 +1,14 @@
+sequenceDiagram
+    actor U as Receptionist
+    participant A as Encounter policy service
+    participant S as Clinical record store
+    U->>A: POST /v1/visits
+    A->>S: Check scope, key and current state
+    alt First valid write
+        S-->>A: Commit and return CHECKED_IN
+    else Same key and payload
+        S-->>A: Return recorded result
+    else Version or payload conflict
+        S-->>A: Reject update
+    end
+    A-->>U: Record, replay or conflict

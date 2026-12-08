@@ -1,0 +1,32 @@
+erDiagram
+    VISIT ||--o{ CLINICAL_NOTE : relates_to
+    VISIT ||--o{ DIAGNOSTIC_ORDER : relates_to
+    VISIT ||--o{ RECORD_ACCESS_LOG : relates_to
+    VISIT {
+        uuid id PK
+        string patient_id
+        string facility_id
+        string queue_number
+        string status
+    }
+    CLINICAL_NOTE {
+        uuid id PK
+        string visit_id
+        string clinician_id
+        string record_class
+        string updated_at
+    }
+    DIAGNOSTIC_ORDER {
+        uuid id PK
+        string visit_id
+        string assigned_lab_id
+        string test_code
+        string status
+    }
+    RECORD_ACCESS_LOG {
+        uuid id PK
+        string visit_id
+        string actor_id
+        string purpose
+        string accessed_at
+    }

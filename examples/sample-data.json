@@ -1,0 +1,9 @@
+{
+  "example": "synthetic",
+  "record": {
+    "id": "synthetic-101",
+    "entity": "visit",
+    "state": "CHECKED_IN"
+  },
+  "scope": "reference"
+}

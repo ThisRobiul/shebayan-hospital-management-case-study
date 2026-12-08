@@ -1,0 +1,7 @@
+stateDiagram-v2
+    [*] --> Scheduled
+    Scheduled --> CheckedIn
+    CheckedIn --> InConsultation
+    InConsultation --> Completed
+    Scheduled --> Cancelled
+    CheckedIn --> NoShow
